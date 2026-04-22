@@ -55,4 +55,64 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['show']>>>
     }
   }
+  'profile.bookings.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/account/bookings'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/booking').bookingValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/booking').bookingValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/bookings_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/bookings_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'bookings.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/bookings'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/booking').bookingValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/booking').bookingValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/bookings_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/bookings_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'stripe_webhooks': {
+    methods: ["POST"]
+    pattern: '/api/v1/webhooks/stripe'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/stripe_webhooks_controller').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/stripe_webhooks_controller').default['handle']>>>
+    }
+  }
+  'test_payments.simulate_success': {
+    methods: ["POST"]
+    pattern: '/api/v1/test/simulate-payment-success'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/test_payments_controller').default['simulateSuccess']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/test_payments_controller').default['simulateSuccess']>>>
+    }
+  }
+  'test_payments.simulate_failed': {
+    methods: ["POST"]
+    pattern: '/api/v1/test/simulate-payment-failed'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/test_payments_controller').default['simulateFailed']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/test_payments_controller').default['simulateFailed']>>>
+    }
+  }
 }

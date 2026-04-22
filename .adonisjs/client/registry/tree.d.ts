@@ -15,5 +15,16 @@ export interface ApiDefinition {
     profile: {
       show: typeof routes['profile.profile.show']
     }
+    bookings: {
+      store: typeof routes['profile.bookings.store']
+    }
+  }
+  bookings: {
+    store: typeof routes['bookings.store']
+  }
+  stripeWebhooks: typeof routes['stripe_webhooks']
+  testPayments: {
+    simulateSuccess: typeof routes['test_payments.simulate_success']
+    simulateFailed: typeof routes['test_payments.simulate_failed']
   }
 }

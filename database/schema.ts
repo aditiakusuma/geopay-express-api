@@ -32,6 +32,193 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class BookingPriceBreakdownSchema extends BaseModel {
+  static $columns = ['bookingId', 'createdAt', 'distanceMetersInTier', 'flatFeeAmount', 'id', 'lineTotalAmount', 'perKmFeeAmount', 'tierId', 'updatedAt'] as const
+  $columns = BookingPriceBreakdownSchema.$columns
+  @column()
+  declare bookingId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare distanceMetersInTier: number
+  @column()
+  declare flatFeeAmount: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare lineTotalAmount: number
+  @column()
+  declare perKmFeeAmount: number
+  @column()
+  declare tierId: number | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class BookingSchema extends BaseModel {
+  static $columns = ['bookingCode', 'branchId', 'createdAt', 'currency', 'destinationAddress', 'destinationLatitude', 'destinationLongitude', 'distanceMeters', 'googlePlaceId', 'id', 'idempotencyKey', 'paymentStatus', 'pricingProfileId', 'status', 'stripePaymentIntentId', 'subtotalAmount', 'totalAmount', 'updatedAt', 'userId'] as const
+  $columns = BookingSchema.$columns
+  @column()
+  declare bookingCode: string
+  @column()
+  declare branchId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare currency: string
+  @column()
+  declare destinationAddress: string
+  @column()
+  declare destinationLatitude: string
+  @column()
+  declare destinationLongitude: string
+  @column()
+  declare distanceMeters: number
+  @column()
+  declare googlePlaceId: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare idempotencyKey: string
+  @column()
+  declare paymentStatus: string
+  @column()
+  declare pricingProfileId: number
+  @column()
+  declare status: string
+  @column()
+  declare stripePaymentIntentId: string | null
+  @column()
+  declare subtotalAmount: number
+  @column()
+  declare totalAmount: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class BranchSchema extends BaseModel {
+  static $columns = ['code', 'createdAt', 'id', 'isActive', 'latitude', 'longitude', 'name', 'pricingProfileId', 'serviceRadiusMeters', 'updatedAt'] as const
+  $columns = BranchSchema.$columns
+  @column()
+  declare code: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare isActive: boolean
+  @column()
+  declare latitude: string
+  @column()
+  declare longitude: string
+  @column()
+  declare name: string
+  @column()
+  declare pricingProfileId: number
+  @column()
+  declare serviceRadiusMeters: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class PaymentTransactionSchema extends BaseModel {
+  static $columns = ['amount', 'bookingId', 'createdAt', 'currency', 'failureReason', 'id', 'idempotencyKey', 'lastProviderEventId', 'provider', 'providerChargeId', 'providerPaymentIntentId', 'status', 'updatedAt'] as const
+  $columns = PaymentTransactionSchema.$columns
+  @column()
+  declare amount: number
+  @column()
+  declare bookingId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare currency: string
+  @column()
+  declare failureReason: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare idempotencyKey: string
+  @column()
+  declare lastProviderEventId: string | null
+  @column()
+  declare provider: string
+  @column()
+  declare providerChargeId: string | null
+  @column()
+  declare providerPaymentIntentId: string | null
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class PaymentWebhookEventSchema extends BaseModel {
+  static $columns = ['createdAt', 'eventId', 'eventType', 'id', 'payloadJson', 'processedAt', 'processingStatus', 'provider', 'updatedAt'] as const
+  $columns = PaymentWebhookEventSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare eventId: string
+  @column()
+  declare eventType: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare payloadJson: string
+  @column.dateTime()
+  declare processedAt: DateTime | null
+  @column()
+  declare processingStatus: string
+  @column()
+  declare provider: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class PricingProfileSchema extends BaseModel {
+  static $columns = ['createdAt', 'currency', 'id', 'isActive', 'name', 'updatedAt'] as const
+  $columns = PricingProfileSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare currency: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare isActive: boolean
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class PricingTierSchema extends BaseModel {
+  static $columns = ['createdAt', 'endDistanceMeters', 'flatFeeAmount', 'id', 'minimumChargeAmount', 'perKmFeeAmount', 'pricingProfileId', 'sequence', 'startDistanceMeters', 'updatedAt'] as const
+  $columns = PricingTierSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare endDistanceMeters: number | null
+  @column()
+  declare flatFeeAmount: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare minimumChargeAmount: number | null
+  @column()
+  declare perKmFeeAmount: number
+  @column()
+  declare pricingProfileId: number
+  @column()
+  declare sequence: number
+  @column()
+  declare startDistanceMeters: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
   $columns = UserSchema.$columns

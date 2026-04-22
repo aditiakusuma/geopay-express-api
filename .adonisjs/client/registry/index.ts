@@ -30,6 +30,36 @@ const routes = {
     tokens: [{"old":"/api/v1/account/profile","type":0,"val":"api","end":""},{"old":"/api/v1/account/profile","type":0,"val":"v1","end":""},{"old":"/api/v1/account/profile","type":0,"val":"account","end":""},{"old":"/api/v1/account/profile","type":0,"val":"profile","end":""}],
     types: placeholder as Registry['profile.profile.show']['types'],
   },
+  'profile.bookings.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/account/bookings',
+    tokens: [{"old":"/api/v1/account/bookings","type":0,"val":"api","end":""},{"old":"/api/v1/account/bookings","type":0,"val":"v1","end":""},{"old":"/api/v1/account/bookings","type":0,"val":"account","end":""},{"old":"/api/v1/account/bookings","type":0,"val":"bookings","end":""}],
+    types: placeholder as Registry['profile.bookings.store']['types'],
+  },
+  'bookings.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/bookings',
+    tokens: [{"old":"/api/v1/bookings","type":0,"val":"api","end":""},{"old":"/api/v1/bookings","type":0,"val":"v1","end":""},{"old":"/api/v1/bookings","type":0,"val":"bookings","end":""}],
+    types: placeholder as Registry['bookings.store']['types'],
+  },
+  'stripe_webhooks': {
+    methods: ["POST"],
+    pattern: '/api/v1/webhooks/stripe',
+    tokens: [{"old":"/api/v1/webhooks/stripe","type":0,"val":"api","end":""},{"old":"/api/v1/webhooks/stripe","type":0,"val":"v1","end":""},{"old":"/api/v1/webhooks/stripe","type":0,"val":"webhooks","end":""},{"old":"/api/v1/webhooks/stripe","type":0,"val":"stripe","end":""}],
+    types: placeholder as Registry['stripe_webhooks']['types'],
+  },
+  'test_payments.simulate_success': {
+    methods: ["POST"],
+    pattern: '/api/v1/test/simulate-payment-success',
+    tokens: [{"old":"/api/v1/test/simulate-payment-success","type":0,"val":"api","end":""},{"old":"/api/v1/test/simulate-payment-success","type":0,"val":"v1","end":""},{"old":"/api/v1/test/simulate-payment-success","type":0,"val":"test","end":""},{"old":"/api/v1/test/simulate-payment-success","type":0,"val":"simulate-payment-success","end":""}],
+    types: placeholder as Registry['test_payments.simulate_success']['types'],
+  },
+  'test_payments.simulate_failed': {
+    methods: ["POST"],
+    pattern: '/api/v1/test/simulate-payment-failed',
+    tokens: [{"old":"/api/v1/test/simulate-payment-failed","type":0,"val":"api","end":""},{"old":"/api/v1/test/simulate-payment-failed","type":0,"val":"v1","end":""},{"old":"/api/v1/test/simulate-payment-failed","type":0,"val":"test","end":""},{"old":"/api/v1/test/simulate-payment-failed","type":0,"val":"simulate-payment-failed","end":""}],
+    types: placeholder as Registry['test_payments.simulate_failed']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

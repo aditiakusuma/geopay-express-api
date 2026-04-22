@@ -8,17 +8,27 @@ export type ScannedRoutes = {
     'auth.access_token.store': { paramsTuple?: []; params?: {} }
     'auth.access_token.destroy': { paramsTuple?: []; params?: {} }
     'profile.profile.show': { paramsTuple?: []; params?: {} }
+    'profile.bookings.store': { paramsTuple?: []; params?: {} }
+    'bookings.store': { paramsTuple?: []; params?: {} }
+    'stripe_webhooks': { paramsTuple?: []; params?: {} }
+    'test_payments.simulate_success': { paramsTuple?: []; params?: {} }
+    'test_payments.simulate_failed': { paramsTuple?: []; params?: {} }
+  }
+  POST: {
+    'auth.new_account.store': { paramsTuple?: []; params?: {} }
+    'auth.access_token.store': { paramsTuple?: []; params?: {} }
+    'auth.access_token.destroy': { paramsTuple?: []; params?: {} }
+    'profile.bookings.store': { paramsTuple?: []; params?: {} }
+    'bookings.store': { paramsTuple?: []; params?: {} }
+    'stripe_webhooks': { paramsTuple?: []; params?: {} }
+    'test_payments.simulate_success': { paramsTuple?: []; params?: {} }
+    'test_payments.simulate_failed': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
-  }
-  POST: {
-    'auth.new_account.store': { paramsTuple?: []; params?: {} }
-    'auth.access_token.store': { paramsTuple?: []; params?: {} }
-    'auth.access_token.destroy': { paramsTuple?: []; params?: {} }
   }
 }
 declare module '@adonisjs/core/types/http' {

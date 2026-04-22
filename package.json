@@ -26,6 +26,7 @@
     "#models/*": "./app/models/*.js",
     "#mails/*": "./app/mails/*.js",
     "#services/*": "./app/services/*.js",
+    "#types/*": "./app/types/*.js",
     "#listeners/*": "./app/listeners/*.js",
     "#events/*": "./app/events/*.js",
     "#generated/*": "./.adonisjs/server/*.js",
@@ -70,7 +71,9 @@
     "@vinejs/vine": "^4.3.1",
     "better-sqlite3": "^12.9.0",
     "luxon": "^3.7.2",
-    "reflect-metadata": "^0.2.2"
+    "pg": "^8.20.0",
+    "reflect-metadata": "^0.2.2",
+    "stripe": "^22.0.2"
   },
   "hotHook": {
     "boundaries": [

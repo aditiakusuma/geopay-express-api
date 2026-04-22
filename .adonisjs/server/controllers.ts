@@ -7,4 +7,7 @@ export const controllers = {
   AccessToken: () => import('#controllers/access_token_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
+  Bookings: () => import('#controllers/bookings_controller'),
+  StripeWebhooks: () => import('#controllers/stripe_webhooks_controller'),
+  TestPayments: () => import('#controllers/test_payments_controller'),
 }
